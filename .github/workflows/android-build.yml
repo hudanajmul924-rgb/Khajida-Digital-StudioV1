@@ -20,7 +20,7 @@ jobs:
           gradle-version: '8.11.1'
       - name: Extract Android project
         run: |
-          unzip -q KhajidaDigitalStudio-Fixed.zip -d extracted
+          unzip -q Khajida-Digital-StudioV1.zip -d extracted
           test -f extracted/KhajidaDigitalStudio-Android/settings.gradle.kts
           test -f extracted/KhajidaDigitalStudio-Android/app/google-services.json
       - name: Build debug APK
