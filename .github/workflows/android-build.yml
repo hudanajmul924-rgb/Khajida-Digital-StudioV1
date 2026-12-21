@@ -1,0 +1,33 @@
+name: Khajida Android APK Build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Extract Android project
+        run: |
+          unzip -q KhajidaDigitalStudio-Fixed.zip -d extracted
+          test -f extracted/KhajidaDigitalStudio-Android/settings.gradle.kts
+          test -f extracted/KhajidaDigitalStudio-Android/app/google-services.json
+      - name: Build debug APK
+        working-directory: extracted/KhajidaDigitalStudio-Android
+        run: gradle :app:assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Khajida-Digital-Studio-debug-APK
+          path: extracted/KhajidaDigitalStudio-Android/app/build/outputs/apk/debug/app-debug.apk
